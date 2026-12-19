@@ -8,6 +8,8 @@ from datetime import date, timedelta
 from odoo import api, fields, models
 
 from ..services.trm_providers import (
+    ERROR_CONNECTION,
+    ERROR_NO_RATE,
     PROVIDER_DATOS_GOV_CO,
     PROVIDER_SUPERFINANCIERA,
     TrmProviderError,
@@ -112,6 +114,21 @@ class ResCompany(models.Model):
     # Fetching
     # ------------------------------------------------------------------
 
+    def _trm_error_text(self, code: str, error: TrmProviderError, day: date | None = None) -> str:
+        """Short, translated reason why source ``code`` failed, for the user. The technical
+        detail of ``error`` (exception text, HTTP status, payload) only goes to the log."""
+        # Not ``source=``: that is the name of the message argument of ``env._``.
+        provider = dict(TRM_PROVIDER_SELECTION).get(code, code)
+        if error.kind == ERROR_CONNECTION:
+            return self.env._("%(provider)s: connection error", provider=provider)
+        if error.kind == ERROR_NO_RATE and day:
+            return self.env._(
+                "%(provider)s: no rate published for %(day)s",
+                provider=provider,
+                day=day.isoformat(),
+            )
+        return self.env._("%(provider)s: unexpected answer", provider=provider)
+
     def _trm_provider_codes(self) -> list[str]:
         """Sources to query, in order: the main one, then the backup if enabled."""
         self.ensure_one()
@@ -125,7 +142,7 @@ class ResCompany(models.Model):
 
         ``cache`` (provider code -> quote or error, for this ``day`` only) lets one cron run
         query each source once for all companies. Raises ``TrmProviderError`` when every
-        source failed.
+        source failed, with a short message for the user (the detail is logged here).
         """
         self.ensure_one()
         cache = {} if cache is None else cache
@@ -140,7 +157,7 @@ class ResCompany(models.Model):
             if isinstance(result, TrmQuote):
                 return result, code
             _logger.warning("TRM: %s failed for %s: %s", code, day, result)
-            errors.append(str(result))
+            errors.append(self._trm_error_text(code, result, day))
         raise TrmProviderError("; ".join(errors))
 
     # ------------------------------------------------------------------

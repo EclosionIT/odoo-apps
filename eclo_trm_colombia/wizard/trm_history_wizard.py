@@ -98,7 +98,10 @@ class TrmHistoryWizard(models.TransientModel):
                 error,
             )
             raise UserError(
-                self.env._("Could not download the TRM history: %(error)s", error=error)
+                self.env._(
+                    "Could not download the TRM history: %(error)s",
+                    error=company._trm_error_text(PROVIDER_DATOS_GOV_CO, error),
+                )
             ) from error
         # Scoped sudo: the user is an accounting administrator (checked above) and the call
         # only writes USD rates of the selected company, inside the requested range.

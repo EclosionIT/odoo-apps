@@ -142,12 +142,38 @@ class TestTrmUpdate(TrmCommon):
         self.assertIsNone(self.company._trm_update_rates(SATURDAY))
 
         self.assertEqual(self.usd_rates().mapped("name"), [self.rate_date(FRIDAY)])
-        self.assertIn("Superintendencia Financiera", self.company.trm_last_error)
-        self.assertIn("datos.gov.co", self.company.trm_last_error)
+        # A short message per source for the user; the exception text stays in the log.
+        self.assertEqual(
+            self.company.trm_last_error,
+            "Superfinanciera: connection error; datos.gov.co: connection error",
+        )
+        self.assertNotIn("timed out", self.company.trm_last_error)
         self.assertEqual(self.company.trm_last_update, last_update)
         # Bounded retries: two attempts per source, never more.
         self.assertEqual(self.services.calls[SUPERFINANCIERA_HOST], 1 + 2)
         self.assertEqual(self.services.calls[DATOS_GOV_CO_HOST], 2)
+
+    def test_missing_rate_is_reported_per_source_with_the_day(self):
+        """Both sources answer, but none has the TRM of the requested day."""
+        self.services.superfinanciera = (4000.0, FRIDAY, FRIDAY)
+        self.services.datos_rows = []
+
+        self.assertIsNone(self.company._trm_update_rates(SATURDAY))
+
+        self.assertFalse(self.usd_rates())
+        self.assertEqual(
+            self.company.trm_last_error,
+            "Superfinanciera: no rate published for 2026-12-19; "
+            "datos.gov.co: no rate published for 2026-12-19",
+        )
+
+    def test_unreadable_answer_is_reported_without_its_content(self):
+        self.company.trm_use_fallback = False
+        self.services.superfinanciera = make_response(content=b"<html>Service down</html")
+
+        self.assertIsNone(self.company._trm_update_rates(SATURDAY))
+
+        self.assertEqual(self.company.trm_last_error, "Superfinanciera: unexpected answer")
 
     def test_cron_updates_cop_companies_only_and_queries_each_source_once(self):
         today = colombia_today()

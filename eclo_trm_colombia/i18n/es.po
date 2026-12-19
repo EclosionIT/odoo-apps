@@ -17,6 +17,24 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #. module: eclo_trm_colombia
+#. odoo-python
+#: code:addons/eclo_trm_colombia/models/res_company.py:0
+msgid "%(provider)s: connection error"
+msgstr "%(provider)s: error de conexión"
+
+#. module: eclo_trm_colombia
+#. odoo-python
+#: code:addons/eclo_trm_colombia/models/res_company.py:0
+msgid "%(provider)s: no rate published for %(day)s"
+msgstr "%(provider)s: no hay tasa publicada para el %(day)s"
+
+#. module: eclo_trm_colombia
+#. odoo-python
+#: code:addons/eclo_trm_colombia/models/res_company.py:0
+msgid "%(provider)s: unexpected answer"
+msgstr "%(provider)s: respuesta inesperada"
+
+#. module: eclo_trm_colombia
 #: model_terms:ir.ui.view,arch_db:eclo_trm_colombia.res_config_settings_view_form
 msgid "<i class=\"fa fa-exclamation-triangle me-1\" title=\"Error\"/>"
 msgstr "<i class=\"fa fa-exclamation-triangle me-1\" title=\"Error\"/>"
