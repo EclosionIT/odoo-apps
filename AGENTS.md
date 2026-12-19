@@ -1,18 +1,15 @@
 # AGENTS.md
 
 Guía para agentes de IA (Claude Code, Codex, Cursor, Copilot, etc.) y para personas que trabajan en este
-repositorio. Léala completa antes de modificar el código. Las reglas generales vienen de los repositorios
-de módulos de Eclosion IT (nómina, Talento Humano, localización); lo propio de este repositorio va al final,
-en "Dominio de este repositorio".
+repositorio. Léala completa antes de modificar el código. Lo propio de este repositorio va al final, en
+"Dominio de este repositorio".
 
 ## Qué es este repositorio
 
-<!-- Al crear el repositorio desde la plantilla: describa el producto en dos o tres líneas, enlace la tabla
-de módulos y el grafo de dependencias del README, liste las dependencias Enterprise y borre este
-comentario. -->
-
-Módulos de Odoo de Eclosion IT. Cada carpeta en la raíz con `__manifest__.py` es un módulo. Los proyectos
-de los clientes en Odoo.sh lo consumen como **submódulo de git**.
+Módulos **gratuitos y de código abierto (LGPL-3)** de Eclosion IT, publicados en la tienda de Odoo
+(apps.odoo.com). El repositorio es **público**: todo lo que se versiona aquí lo puede leer cualquiera. Cada
+carpeta en la raíz con `__manifest__.py` es un módulo; la tabla de módulos está en el [README](README.md).
+Solo dependen de módulos de Odoo Community.
 
 - **Una rama por serie de Odoo** (`19.0`, `20.0`; `20.0` es la rama por defecto), protegidas: nadie hace
   push directo; todo entra por pull request con una aprobación y el CI en verde. Se trabaja en una rama
@@ -30,28 +27,13 @@ de los clientes en Odoo.sh lo consumen como **submódulo de git**.
 
 ## Ramas de serie
 
-Este repositorio sale de la plantilla `EclosionIT/odoo-addons-template`, que tiene las ramas `19.0` y
-`20.0`, cada una lista para su serie (CI, lint, `Makefile` y módulo de ejemplo). No hay rama `main`.
-
-- **Crear un repositorio nuevo:** con `--include-all-branches`, para que salga con las dos ramas, y luego
-  `scripts/setup-repo.sh` (primero en simulación, después con `--apply`). Deja `20.0` como rama por
-  defecto, borra `main` si vino, con `--sin-ejemplo` borra el módulo de ejemplo en las dos ramas y crea el
-  ruleset "Ramas de serie" (una aprobación, check `ci / result`, sin force push ni borrado; los
-  administradores pueden mergear un PR sin aprobación). Si falta una rama, la crea desde la plantilla.
-
-  ```bash
-  gh repo create EclosionIT/<nombre> --private --include-all-branches \
-      --template EclosionIT/odoo-addons-template
-  scripts/setup-repo.sh --repo EclosionIT/<nombre> [--sin-ejemplo]            # simulación
-  scripts/setup-repo.sh --repo EclosionIT/<nombre> [--sin-ejemplo] --apply    # lo hace
-  ```
+Las ramas `19.0` y `20.0` están cada una lista para su serie (CI, lint y `Makefile`). No hay rama `main`.
 
 - **Un cambio en las dos series:** se hace en la rama de una serie (PR normal) y se lleva a la otra con
   otro PR: rama desde la otra serie y `git cherry-pick -x <commit>` (forward-port de `19.0` a `20.0`, o
   backport). Ajuste lo propio de la serie en ese PR: versión `<serie>.MAYOR.MENOR.PARCHE` y changelog,
   permisos y la API que cambió (ver "Convenciones de Odoo"). Nunca mergee una rama de serie en la otra:
-  se pisarían las diferencias de abajo (y en un repositorio creado desde la plantilla sus historias no
-  tienen un ancestro común).
+  se pisarían las diferencias de abajo (y sus historias no tienen un ancestro común).
 - **Qué cambia entre las ramas** (el resto es igual):
 
   | Archivo | `19.0` | `20.0` |
@@ -103,9 +85,6 @@ prueba todos los módulos de la raíz. Si levantó la base solo para la prueba, 
   Odoo.sh.
 - Al terminar, no deje contenedores, servidores ni procesos vivos (`make down`): cierre los suyos por
   nombre de contenedor o PID, nunca los de otros (`docker stop $(docker ps -q)`, `pkill node`, etc.).
-- `eclo_modulo_ejemplo/` es un módulo de ejemplo de la plantilla (modelo, vistas, permisos de la serie
-  de la rama y pruebas de permisos). Úselo de referencia y bórrelo cuando el repositorio tenga módulos
-  propios.
 
 ### Buenas prácticas: el ciclo de un cambio
 
@@ -121,11 +100,14 @@ prueba todos los módulos de la raíz. Si levantó la base solo para la prueba, 
 
 ## Reglas obligatorias
 
-- **Autor y licencia:** los módulos nuevos van con `"author": "ECLOSION SAS"`,
-  `"website": "https://www.eclosionit.com"` y `"license": "OPL-1"` (archivos `LICENSE` y `COPYRIGHT` en
-  la raíz). El cliente no puede redistribuir ni revender. Los módulos traídos de un cliente o derivados de
-  código LGPL conservan la licencia y el autor que ya tenían; no los cambie sin decisión del dueño del
-  producto, y no copie código de Odoo (LGPL) a un módulo OPL-1.
+- **Autor y licencia:** los módulos van con `"author": "Eclosion IT"`, `"website": "https://eclosionit.com"`
+  y `"license": "LGPL-3"` (archivos `LICENSE` y `COPYRIGHT` en la raíz; pylint-odoo lo comprueba). Nada
+  de código ni de módulos con licencia propietaria (OPL-1) de otros repositorios de Eclosion IT.
+- **Tienda de Odoo:** cada módulo lleva `static/description/index.html` (en inglés, solo Bootstrap, sin
+  JavaScript ni enlaces externos salvo `mailto:`), `icon.png`, `banner.png` (en `images` del manifiesto) y
+  capturas reales; `README.rst` corto al estilo OCA y `CHANGELOG.md`.
+- **Repositorio público:** nada de rutas locales, nombres de servidores, bases o personas internas, ni
+  referencias a repositorios privados.
 - **Módulos reutilizables:** nada de datos, nombres, logos, NIT, personas, cargos, departamentos, cuentas,
   credenciales ni URLs de un cliente. Lo que dependa del cliente va como configuración (campos de la
   compañía o del diario, parámetros, registros editables con `noupdate="1"` o registros de configuración
@@ -156,8 +138,10 @@ prueba todos los módulos de la raíz. Si levantó la base solo para la prueba, 
   (p. ej. `fix(eclo_nomina): intereses de cesantías proporcionales a los días`). El título del PR sigue el
   mismo formato (el CI lo comprueba). Commits pequeños; un cambio por rama, sin mezclar renombres,
   reformateo masivo y lógica.
-- **Idioma:** cadenas de usuario, nombres de campos y comentarios en español (idioma del producto).
-  Mensajes al usuario con `self.env._("...", args)`; nunca concatenar traducciones.
+- **Idioma:** las cadenas de usuario y los comentarios del código van en **inglés** (idioma fuente de la
+  tienda) y se traducen al español en `i18n/es.po`; `i18n/<módulo>.pot` se regenera con
+  `odoo i18n export` en cada cambio de cadenas. Mensajes al usuario con `self.env._("...", args)`; nunca
+  concatenar traducciones.
 
 ## Seguridad
 
@@ -252,18 +236,17 @@ informes, pruebas), no solo el que falla.
 
 ## Dominio de este repositorio
 
-<!-- Complete esta sección al crear el repositorio y borre este comentario. Escriba solo lo que no
-está arriba y que un agente o una persona nueva necesita para no romper el producto. Guía:
+### `eclo_trm_colombia`
 
-- Normativa: qué resolución o ley se implementa (p. ej. en nómina, el anexo técnico DIAN de nómina
-  electrónica; en localización, el de factura electrónica) y dónde vive en el código y en docs/.
-- Flujos que deben seguir funcionando: modos o variantes por compañía (p. ej. software propio o proveedor
-  tecnológico), y el camino de un documento de punta a punta (datos → XML → firma → envío → respuesta).
-- Puntos de extensión: cómo se agrega una función nueva (p. ej. en la autogestión del empleado: campo de
-  la compañía, servicio común de acceso, menú del portal) y qué clase base usan las pruebas.
-- Archivos que no se tocan o se tocan con cuidado: esquemas oficiales (XSD), plantillas de referencia
-  cubiertas por una prueba, scripts de migración desde un producto anterior.
-- Datos del cliente: qué se configura por cliente y con quién (proveedor tecnológico, área funcional).
--->
-
-Pendiente de completar.
+- **Qué hace:** escribe cada día la TRM (tasa representativa del mercado, COP por USD) como tasa del USD
+  en las compañías cuya moneda es el COP. La tasa se guarda como `1 / TRM` (la moneda de la compañía es
+  la base), por medio de `inverse_company_rate`.
+- **Fuentes** (`services/trm_providers.py`): el servicio web SOAP de la Superintendencia Financiera y el
+  conjunto de datos abierto de datos.gov.co (Socrata, `32sa-8pi3`). Cada fuente devuelve la TRM vigente
+  para una fecha; si la principal falla y la opción de respaldo está activa, se consulta la otra. Si las
+  dos fallan no se escribe nada: se registra el error en la compañía y en el log, y el cron sigue.
+- **Reglas:** una tasa por día calendario (también fines de semana y festivos, con la TRM vigente ese
+  día); idempotente; las tasas escritas a mano se respetan salvo que la compañía active la sobrescritura.
+- **Permisos:** la configuración y el asistente de histórico son solo para administradores de
+  contabilidad; el cron usa `sudo()` acotado a las compañías en COP con la opción activa.
+- **Pruebas:** simulan siempre `requests` (`startPatcher`); nunca llaman a las fuentes reales.

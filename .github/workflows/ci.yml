@@ -1,13 +1,12 @@
-# CI de los módulos: lint (pre-commit), revisiones del PR (título, versión, secretos) y pruebas en Odoo.
-# Toda la lógica vive en EclosionIT/.github (odoo-pipeline.yml). La serie (odoo_version y la rama de push)
-# es la de esta rama: es una de las diferencias entre 19.0 y 20.0 (ver "Ramas de serie" en AGENTS.md).
-# Check requerido en las ramas protegidas: "ci / result".
+# CI: lint (pre-commit), pull request checks (title, version bump, secrets) and the module tests on a
+# clean Odoo Community database. The series (odoo_version and the push branch) is this branch's.
+# Required check on the protected branches: "ci / result".
 name: CI
 
 on:
   pull_request:
   push:
-    # Al mergear a la rama de serie: deja el caché (pip, pre-commit) en la rama base para los PRs.
+    # On merge to the series branch: keeps the pip and pre-commit cache on the base branch for PRs.
     branches: ["20.0"]
   workflow_dispatch:
 
@@ -23,5 +22,3 @@ jobs:
     uses: EclosionIT/.github/.github/workflows/odoo-pipeline.yml@v1
     with:
       odoo_version: "20.0"
-    secrets:
-      ENTERPRISE_TOKEN: ${{ secrets.ENTERPRISE_TOKEN }}
