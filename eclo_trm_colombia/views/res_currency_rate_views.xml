@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Eclosion IT
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0). -->
+<odoo>
+    <record id="view_currency_rate_tree" model="ir.ui.view">
+        <field name="name">res.currency.rate.list.inherit.eclo_trm_colombia</field>
+        <field name="model">res.currency.rate</field>
+        <field name="inherit_id" ref="base.view_currency_rate_tree" />
+        <field name="arch" type="xml">
+            <field name="write_date" position="before">
+                <field name="trm_source" optional="show" />
+            </field>
+        </field>
+    </record>
+
+    <record id="view_currency_form" model="ir.ui.view">
+        <field name="name">res.currency.form.inherit.eclo_trm_colombia</field>
+        <field name="model">res.currency</field>
+        <field name="inherit_id" ref="base.view_currency_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='rate_ids']/list/field[@name='inverse_company_rate']" position="after">
+                <field name="trm_source" optional="show" />
+            </xpath>
+        </field>
+    </record>
+</odoo>

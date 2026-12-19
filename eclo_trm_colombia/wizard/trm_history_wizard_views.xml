@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Eclosion IT
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0). -->
+<odoo>
+    <record id="trm_history_wizard_view_form" model="ir.ui.view">
+        <field name="name">trm.history.wizard.view.form</field>
+        <field name="model">trm.history.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Load TRM History">
+                <p class="text-muted">
+                    Downloads the official TRM of every day in the range from datos.gov.co
+                    and writes it as the USD rate. Weekends and holidays get the TRM in
+                    force on that day.
+                </p>
+                <group>
+                    <group>
+                        <field name="date_from" />
+                        <field name="date_to" />
+                    </group>
+                    <group>
+                        <field
+                            name="company_id"
+                            groups="base.group_multi_company"
+                            options="{'no_create': True, 'no_open': True}"
+                        />
+                        <field name="overwrite_manual" />
+                    </group>
+                </group>
+                <footer>
+                    <button
+                        name="action_load"
+                        type="object"
+                        string="Load"
+                        class="btn-primary"
+                        data-hotkey="q"
+                    />
+                    <button string="Cancel" special="cancel" class="btn-secondary" data-hotkey="x" />
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_trm_history_wizard" model="ir.actions.act_window">
+        <field name="name">Load TRM History</field>
+        <field name="res_model">trm.history.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem
+        id="menu_trm_history_wizard"
+        name="Load TRM History"
+        parent="account.account_account_menu"
+        action="action_trm_history_wizard"
+        groups="account.group_account_manager"
+        sequence="6"
+    />
+</odoo>

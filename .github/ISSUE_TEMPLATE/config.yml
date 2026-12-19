@@ -1,1 +1,8 @@
 blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/EclosionIT/odoo-apps/security/policy
+    about: Please report security issues privately, not as a public issue.
+  - name: Implementation and localization services
+    url: https://eclosionit.com
+    about: For help with your own Odoo project, contact Eclosion IT at info@eclosionit.com.

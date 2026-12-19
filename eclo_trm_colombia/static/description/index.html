@@ -1,0 +1,269 @@
+<section class="container py-5" style="background-color: #0e1a4f; color: #ffffff">
+    <div class="row align-items-center px-3">
+        <div class="col-lg-7">
+            <h1 class="fw-bold mb-3" style="color: #ffffff">Colombia TRM Auto Update</h1>
+            <p class="lead mb-4" style="color: #ffffff">
+                The official USD/COP exchange rate (TRM) in Odoo every day, straight from the
+                Superintendencia Financiera de Colombia, with datos.gov.co as backup.
+            </p>
+            <p class="mb-0" style="color: #ffffff">
+                Free and open source &middot; Odoo Community and Enterprise &middot; No extra Python
+                packages &middot; No API key
+            </p>
+        </div>
+        <div class="col-lg-5 text-center mt-4 mt-lg-0">
+            <img
+                src="screenshot_settings.png"
+                alt="Colombian TRM settings in Odoo"
+                class="img-fluid border rounded shadow-sm bg-white"
+            />
+        </div>
+    </div>
+</section>
+
+<section class="container py-5">
+    <div class="row">
+        <div class="col-lg-6 mb-4">
+            <h2 class="fw-bold" style="color: #0e1a4f">The problem</h2>
+            <p>
+                Colombian companies must use the TRM certified by the Superintendencia Financiera to
+                record and revalue operations in US dollars. Odoo Community has no automatic source for
+                it, so someone copies the rate by hand every morning, forgets weekends and holidays, and
+                invoices end up converted with a stale rate.
+            </p>
+        </div>
+        <div class="col-lg-6 mb-4">
+            <h2 class="fw-bold" style="color: #0e1a4f">The solution</h2>
+            <p>
+                This module reads the official TRM every day and writes it as the USD rate of every
+                company whose currency is the Colombian peso. It fills one rate per calendar day, so
+                weekends and holidays get the TRM in force, and it never overwrites a rate your team typed
+                by hand unless you ask it to.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="container py-5 bg-light">
+    <h2 class="fw-bold text-center mb-5" style="color: #0e1a4f">Features</h2>
+    <div class="row">
+        <div class="col-md-6 col-lg-4 mb-4">
+            <h5 class="fw-bold"><i class="fa fa-university me-2" style="color: #152fa5"></i>Official source</h5>
+            <p>Reads the TRM from the Superintendencia Financiera web service, the entity that certifies it.</p>
+        </div>
+        <div class="col-md-6 col-lg-4 mb-4">
+            <h5 class="fw-bold"><i class="fa fa-life-ring me-2" style="color: #152fa5"></i>Automatic backup</h5>
+            <p>If the main source does not answer, it asks datos.gov.co, the Colombian open data portal.</p>
+        </div>
+        <div class="col-md-6 col-lg-4 mb-4">
+            <h5 class="fw-bold"><i class="fa fa-calendar me-2" style="color: #152fa5"></i>Every calendar day</h5>
+            <p>Saturdays, Sundays and holidays get the TRM in force on that day, one rate per date.</p>
+        </div>
+        <div class="col-md-6 col-lg-4 mb-4">
+            <h5 class="fw-bold"><i class="fa fa-hand-paper-o me-2" style="color: #152fa5"></i>Respects manual rates</h5>
+            <p>
+                Each rate records its source. Rates typed or imported by hand are kept unless you enable
+                "Replace rates typed by hand".
+            </p>
+        </div>
+        <div class="col-md-6 col-lg-4 mb-4">
+            <h5 class="fw-bold"><i class="fa fa-history me-2" style="color: #152fa5"></i>History load</h5>
+            <p>A wizard loads the official TRM for any date range, useful when you start using Odoo.</p>
+        </div>
+        <div class="col-md-6 col-lg-4 mb-4">
+            <h5 class="fw-bold"><i class="fa fa-shield me-2" style="color: #152fa5"></i>Safe by design</h5>
+            <p>
+                Idempotent runs, bounded timeouts and retries, and only accounting administrators can
+                configure or run it. A failed run writes nothing.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="container py-5">
+    <h2 class="fw-bold text-center mb-4" style="color: #0e1a4f">How the backup works</h2>
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <ol class="mb-4">
+                <li class="mb-2">
+                    Every morning at 6:00 (Colombia time) the scheduled action asks the main source for the
+                    TRM of the day. Each request has a timeout and is retried once on network errors.
+                </li>
+                <li class="mb-2">
+                    If the main source times out, returns an HTTP error or an answer that is not a valid TRM,
+                    the module asks the other source (you can turn this off).
+                </li>
+                <li class="mb-2">
+                    The TRM found is written as the USD rate for every day it is valid, and the source is
+                    stored on each rate.
+                </li>
+                <li class="mb-2">
+                    If no source answers, nothing is written: the reason is logged and shown in Settings,
+                    the scheduled action keeps running and tries again the next day. Use "Update now" to
+                    retry at any time.
+                </li>
+            </ol>
+            <p class="text-muted mb-0">
+                Odoo stores rates as "USD per COP". The module writes the TRM through Odoo's own
+                "COP per Unit" field, so 1 USD converts to exactly the official number of pesos.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="container py-5 bg-light">
+    <h2 class="fw-bold text-center mb-5" style="color: #0e1a4f">Setup in four steps</h2>
+    <div class="row mb-5 align-items-center">
+        <div class="col-lg-5">
+            <h5 class="fw-bold">1. Install and enable</h5>
+            <p>
+                Install the module, activate the USD currency and open
+                <strong>Invoicing / Accounting &gt; Configuration &gt; Settings &gt; Currencies</strong>.
+                The <strong>Colombian TRM</strong> block appears for companies in Colombian pesos.
+                Check it, choose the main source and save.
+            </p>
+        </div>
+        <div class="col-lg-7">
+            <img
+                src="screenshot_settings.png"
+                alt="Colombian TRM block in the accounting settings"
+                class="img-fluid border rounded shadow-sm"
+            />
+        </div>
+    </div>
+    <div class="row mb-5 align-items-center">
+        <div class="col-lg-5">
+            <h5 class="fw-bold">2. Get today's TRM</h5>
+            <p>
+                Click <strong>Update now</strong>. The last TRM, its source and the time of the update
+                show right below the options. From now on the scheduled action does it every day.
+            </p>
+        </div>
+        <div class="col-lg-7">
+            <img
+                src="screenshot_rates.png"
+                alt="USD rates loaded by the module, with their source"
+                class="img-fluid border rounded shadow-sm"
+            />
+        </div>
+    </div>
+    <div class="row mb-5 align-items-center">
+        <div class="col-lg-5">
+            <h5 class="fw-bold">3. Load the history (optional)</h5>
+            <p>
+                Click <strong>Load history</strong>, or go to
+                <strong>Configuration &gt; Accounting &gt; Load TRM History</strong>, pick a date range
+                and click <strong>Load</strong>. Rates typed by hand are kept unless you check
+                <strong>Overwrite Manual Rates</strong>.
+            </p>
+        </div>
+        <div class="col-lg-7">
+            <img
+                src="screenshot_history_wizard.png"
+                alt="Load TRM History wizard"
+                class="img-fluid border rounded shadow-sm"
+            />
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-lg-5">
+            <h5 class="fw-bold">4. Check the scheduled action (optional)</h5>
+            <p class="mb-0">
+                In developer mode, <strong>Settings &gt; Technical &gt; Scheduled Actions &gt;
+                Colombia TRM: update USD rate</strong> runs daily. Change its time there if you need to.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="container py-5">
+    <h2 class="fw-bold text-center mb-4" style="color: #0e1a4f">FAQ</h2>
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <h6 class="fw-bold">Does it work with Odoo Enterprise?</h6>
+            <p>
+                Yes. On Enterprise you may also have Odoo's own automatic currency rates: keep only one of
+                them active for USD so they do not overwrite each other.
+            </p>
+            <h6 class="fw-bold">My company currency is not COP. Will it change my rates?</h6>
+            <p>
+                No. Only companies whose currency is the Colombian peso are updated. Branches use the
+                rates of their main company.
+            </p>
+            <h6 class="fw-bold">What happens on weekends and holidays?</h6>
+            <p>
+                The TRM published on the last business day is valid until the next one. The module writes
+                that value for each of those days.
+            </p>
+            <h6 class="fw-bold">Why is each rate dated the day before?</h6>
+            <p>
+                In Odoo 20 a rate applies from the day after its date. So that invoices of a given day use
+                the TRM valid on that day, the module stores it on the previous date: the rate dated
+                December 18 is the TRM of December 19. Odoo's own rate providers do the same.
+            </p>
+            <h6 class="fw-bold">I corrected a rate by hand. Will the module undo it?</h6>
+            <p>
+                No. Editing a rate clears its source, and rates without a source are kept unless
+                "Replace rates typed by hand" is enabled.
+            </p>
+            <h6 class="fw-bold">Who can change the settings or load the history?</h6>
+            <p>
+                Accounting administrators. The settings page itself is reserved by Odoo to users with
+                Administration / Settings rights, so an accounting administrator without them loads past
+                rates from <strong>Invoicing / Accounting &gt; Configuration &gt; Accounting &gt; Load TRM History</strong>, and the
+                daily update keeps running on its own.
+            </p>
+            <h6 class="fw-bold">Does it need an account, a token or extra libraries?</h6>
+            <p class="mb-0">
+                No. Both sources are public and the module only uses libraries that Odoo already ships.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="container py-5 bg-light">
+    <h2 class="fw-bold text-center mb-4" style="color: #0e1a4f">Compatibility</h2>
+    <div class="row justify-content-center">
+        <div class="col-lg-6">
+            <table class="table table-bordered bg-white text-center mb-0">
+                <thead>
+                    <tr>
+                        <th>Odoo version</th>
+                        <th>Community</th>
+                        <th>Enterprise</th>
+                        <th>Odoo.sh</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>19.0</td>
+                        <td><i class="fa fa-check text-success me-1" aria-hidden="true"></i>Yes</td>
+                        <td><i class="fa fa-check text-success me-1" aria-hidden="true"></i>Yes</td>
+                        <td><i class="fa fa-check text-success me-1" aria-hidden="true"></i>Yes</td>
+                    </tr>
+                    <tr>
+                        <td>20.0</td>
+                        <td><i class="fa fa-check text-success me-1" aria-hidden="true"></i>Yes</td>
+                        <td><i class="fa fa-check text-success me-1" aria-hidden="true"></i>Yes</td>
+                        <td><i class="fa fa-check text-success me-1" aria-hidden="true"></i>Yes</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p class="text-muted text-center mt-3 mb-0">Depends only on the Odoo Invoicing app (account).</p>
+        </div>
+    </div>
+</section>
+
+<section class="container py-5" style="background-color: #0e1a4f; color: #ffffff">
+    <div class="row justify-content-center text-center px-3">
+        <div class="col-lg-8">
+            <h2 class="fw-bold mb-3" style="color: #ffffff">Support</h2>
+            <p class="mb-4" style="color: #ffffff">
+                Questions, bug reports and ideas for this module are welcome by email.
+            </p>
+            <a href="mailto:info@eclosionit.com" class="btn btn-light btn-lg fw-bold" style="color: #0e1a4f">
+                info@eclosionit.com
+            </a>
+        </div>
+    </div>
+</section>

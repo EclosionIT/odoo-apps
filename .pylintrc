@@ -1,16 +1,16 @@
-# pylint-odoo de los repositorios de módulos Odoo de Eclosion IT (copia idéntica en odoo-addons-template).
-# valid-odoo-versions es la serie de la rama (cada rama de serie de la plantilla trae la suya) y, cuando el
-# repositorio no tiene configuración propia, la pone odoo-lint.yml con su input odoo_version.
+# pylint-odoo configuration for the Eclosion IT Odoo apps.
+# These modules are free and open source: author "Eclosion IT" and license LGPL-3.
+# valid-odoo-versions is the series of the branch (19.0 or 20.0).
 [MASTER]
 load-plugins=pylint_odoo
 score=n
 
 [ODOOLINT]
 readme-template-url="https://github.com/OCA/maintainer-tools/blob/master/template/module/README.rst"
-manifest-required-authors=ECLOSION SAS
+manifest-required-authors=Eclosion IT
 manifest-required-keys=license
 manifest-deprecated-keys=description,active
-license-allowed=OPL-1
+license-allowed=LGPL-3
 valid-odoo-versions=20.0
 
 [MESSAGES CONTROL]

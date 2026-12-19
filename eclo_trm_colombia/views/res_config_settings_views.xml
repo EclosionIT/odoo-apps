@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Eclosion IT
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0). -->
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.eclo_trm_colombia</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="account.res_config_settings_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//setting[@id='update_exchange_rates']" position="after">
+                <setting
+                    id="trm_colombia"
+                    string="Colombian TRM"
+                    company_dependent="1"
+                    help="Write the official USD/COP rate (TRM) every day"
+                    invisible="not trm_is_cop_company"
+                >
+                    <field name="trm_auto_update" />
+                    <div class="content-group">
+                        <div class="row mt16">
+                            <label for="trm_primary_provider" string="Source" class="col-lg-4 o_light_label" />
+                            <field name="trm_primary_provider" class="col-lg-8" />
+                        </div>
+                        <div class="mt8">
+                            <field name="trm_use_fallback" class="oe_inline" />
+                            <label
+                                for="trm_use_fallback"
+                                string="Ask the other source if the main one fails"
+                                class="o_light_label"
+                            />
+                        </div>
+                        <div>
+                            <field name="trm_overwrite_manual" class="oe_inline" />
+                            <label
+                                for="trm_overwrite_manual"
+                                string="Replace rates typed by hand"
+                                class="o_light_label"
+                            />
+                        </div>
+                        <div class="row mt16" invisible="not trm_last_update">
+                            <label for="trm_last_rate" class="col-lg-4 o_light_label" />
+                            <div class="col-lg-8">
+                                <div>
+                                    <field name="trm_last_rate" class="oe_inline fw-bold" />
+                                    <span> COP/USD</span>
+                                </div>
+                                <div class="text-muted">
+                                    <field name="trm_last_provider" class="oe_inline" />
+                                    <span> · </span>
+                                    <field name="trm_last_update" class="oe_inline" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="text-danger mt8" invisible="not trm_last_error">
+                            <i class="oi me-1" data-icon="warning" title="Error" />
+                            <field name="trm_last_error" class="d-inline" />
+                        </div>
+                        <div class="mt8">
+                            <button
+                                name="action_trm_update_now"
+                                type="object"
+                                string="Update now"
+                                class="btn-link"
+                                icon="refresh"
+                                groups="account.group_account_manager"
+                            />
+                            <button
+                                name="%(eclo_trm_colombia.action_trm_history_wizard)d"
+                                type="action"
+                                string="Load history"
+                                class="btn-link"
+                                icon="history"
+                                groups="account.group_account_manager"
+                            />
+                        </div>
+                    </div>
+                </setting>
+            </xpath>
+        </field>
+    </record>
+</odoo>

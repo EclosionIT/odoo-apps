@@ -1,0 +1,46 @@
+name: Bug report
+description: Something in a module does not work as documented.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a problem. Please do not include personal data,
+        credentials or confidential business information.
+  - type: input
+    id: module
+    attributes:
+      label: Module and version
+      description: Technical name and version from `__manifest__.py`, e.g. `eclo_trm_colombia 20.0.1.0.0`.
+    validations:
+      required: true
+  - type: dropdown
+    id: edition
+    attributes:
+      label: Odoo edition and hosting
+      options:
+        - Community (on-premise)
+        - Enterprise (on-premise)
+        - Odoo.sh
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Starting from a clean database if possible.
+      placeholder: |
+        1. Go to ...
+        2. Click ...
+        3. See ...
+    validations:
+      required: true
+  - type: textarea
+    id: behaviour
+    attributes:
+      label: Expected and actual behaviour
+      description: Include the error message or the traceback from the Odoo log, if any.
+      render: text
+    validations:
+      required: true

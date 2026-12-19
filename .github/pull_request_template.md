@@ -1,22 +1,20 @@
-## Qué cambia y por qué
+## What changes and why
 
-<!-- Título del PR en Conventional Commits: tipo(modulo): descripción, en español. -->
+<!-- PR title in Conventional Commits: type(module): description. -->
 
-## Lista de chequeo
+## Checklist
 
-- [ ] Pruebas: cada corrección lleva una prueba que fallaba antes; corrí las pruebas del módulo tocado y de
-      los que dependen de él (pegue el resultado o el enlace al CI).
-- [ ] Versión: subí `version` en el `__manifest__.py` de cada módulo tocado (`<serie>.x.y.z`) y agregué la
-      entrada en su `CHANGELOG.md`. Cambios en valores liquidados o contables van en **Cambiado** con el
-      antes y el después.
-- [ ] Migración: si cambia la estructura o los datos existentes, hay script en `migrations/<versión>/`
-      (idempotente) o explico por qué no hace falta.
-- [ ] Vistas: si cambia una vista, adjunto capturas de antes y después.
-- [ ] Sin datos de clientes (nombres, NIT, cuentas, credenciales, URLs) ni secretos.
-- [ ] Permisos: los modelos nuevos tienen su acceso (`security/ir.access.csv` en 20.0;
-      `security/ir.model.access.csv` y reglas `ir.rule` en 19.0).
-- [ ] Si el cambio vale para la otra serie: PR aparte con `git cherry-pick -x` hacia esa rama.
+- [ ] Tests: every fix has a test that failed before it; the tests of the changed module pass locally
+      (`make test MODULES=<module>`) or in CI.
+- [ ] Version: `version` bumped in the `__manifest__.py` of each changed module (`<series>.x.y.z`) with an
+      entry in its `CHANGELOG.md`.
+- [ ] Translations: `i18n/<module>.pot` regenerated and `i18n/es.po` updated if user-facing strings changed.
+- [ ] Migration: a script in `migrations/<version>/` if existing data changes, or an explanation of why
+      none is needed.
+- [ ] Views: screenshots before and after if a view changes.
+- [ ] No personal data, customer data or secrets.
+- [ ] If the change applies to the other series: a separate PR with `git cherry-pick -x` to that branch.
 
-## Cómo probarlo
+## How to test
 
-<!-- Base, módulos a instalar y pasos para verificar el cambio. -->
+<!-- Modules to install and the steps to check the change. -->
