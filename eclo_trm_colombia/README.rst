@@ -6,7 +6,7 @@ Colombia TRM Auto Update
     :target: https://www.gnu.org/licenses/lgpl-3.0-standalone.html
     :alt: License: LGPL-3
 .. |badge2| image:: https://img.shields.io/badge/github-EclosionIT%2Fodoo--apps-lightgray.png?logo=github
-    :target: https://github.com/EclosionIT/odoo-apps/tree/19.0/eclo_trm_colombia
+    :target: https://github.com/EclosionIT/odoo-apps/tree/20.0/eclo_trm_colombia
     :alt: EclosionIT/odoo-apps
 
 |badge1| |badge2|
@@ -16,7 +16,8 @@ of every company whose currency is the Colombian peso, every day.
 
 * Main source: the web service of the Superintendencia Financiera de Colombia, which certifies the TRM.
 * Backup source: the TRM dataset of datos.gov.co, the Colombian open data portal.
-* One rate per calendar day: weekends and holidays get the TRM in force on that day.
+* One rate per calendar day: weekends and holidays get the TRM in force on that day. Odoo 20 applies
+  a rate from the day after its date, so the TRM valid on a day is stored on the day before.
 * Rates typed or imported by hand are kept unless "Replace rates typed by hand" is enabled.
 * A wizard loads the official TRM for a date range.
 * If no source answers, nothing is written: the error is logged and shown in Settings.

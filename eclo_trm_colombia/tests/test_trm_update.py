@@ -25,7 +25,7 @@ class TestTrmUpdate(TrmCommon):
 
         rate = self.usd_rates()
         self.assertEqual(len(rate), 1)
-        self.assertEqual(rate.name, FRIDAY)
+        self.assertEqual(rate.name, self.rate_date(FRIDAY))
         self.assertAlmostEqual(rate.inverse_company_rate, 4000.50, places=6)
         self.assertAlmostEqual(self.usd_to_cop(100, FRIDAY), 400050.0, places=4)
         self.assertEqual(rate.trm_source, "superfinanciera")
@@ -43,8 +43,9 @@ class TestTrmUpdate(TrmCommon):
         self.company._trm_update_rates(SATURDAY)
 
         rates = self.usd_rates()
-        self.assertEqual(rates.mapped("name"), [SATURDAY, date(2026, 12, 20), MONDAY])
-        for day in rates.mapped("name"):
+        days = [SATURDAY, date(2026, 12, 20), MONDAY]
+        self.assertEqual(rates.mapped("name"), [self.rate_date(day) for day in days])
+        for day in days:
             self.assertAlmostEqual(self.usd_to_cop(1, day), 3445.69, places=6)
 
     def test_running_twice_changes_nothing(self):
@@ -72,7 +73,7 @@ class TestTrmUpdate(TrmCommon):
             {
                 "currency_id": self.usd.id,
                 "company_id": self.company.id,
-                "name": FRIDAY,
+                "name": self.rate_date(FRIDAY),
                 "inverse_company_rate": 3900.0,
             }
         )
@@ -140,7 +141,7 @@ class TestTrmUpdate(TrmCommon):
 
         self.assertIsNone(self.company._trm_update_rates(SATURDAY))
 
-        self.assertEqual(self.usd_rates().mapped("name"), [FRIDAY])
+        self.assertEqual(self.usd_rates().mapped("name"), [self.rate_date(FRIDAY)])
         self.assertIn("Superintendencia Financiera", self.company.trm_last_error)
         self.assertIn("datos.gov.co", self.company.trm_last_error)
         self.assertEqual(self.company.trm_last_update, last_update)
@@ -183,14 +184,12 @@ class TestTrmUpdate(TrmCommon):
 @tagged("post_install", "-at_install")
 class TestTrmUpdateNow(TrmCommon):
     def _settings_as(self, user):
-        return (
-            self.env["res.config.settings"]
-            .with_company(self.company)
-            .sudo()
-            .create({})
-            .with_user(user)
-            .with_company(self.company)
+        # The user's own environment, limited to the test company: switching user on an
+        # environment that still allows the superuser's companies is refused in Odoo 20.
+        env = self.env(
+            user=user, context=dict(self.env.context, allowed_company_ids=self.company.ids)
         )
+        return env["res.config.settings"].sudo().create({}).sudo(False)
 
     def test_update_now_is_reserved_to_accounting_administrators(self):
         billing = new_test_user(
@@ -220,7 +219,7 @@ class TestTrmUpdateNow(TrmCommon):
         action = self._settings_as(manager).action_trm_update_now()
 
         self.assertEqual(action["params"]["type"], "success")
-        self.assertEqual(self.usd_rates().name, colombia_today())
+        self.assertEqual(self.usd_rates().name, self.rate_date(colombia_today()))
 
     def test_update_now_reports_failure_without_losing_the_error(self):
         manager = new_test_user(

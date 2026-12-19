@@ -240,7 +240,9 @@ informes, pruebas), no solo el que falla.
 
 - **Qué hace:** escribe cada día la TRM (tasa representativa del mercado, COP por USD) como tasa del USD
   en las compañías cuya moneda es el COP. La tasa se guarda como `1 / TRM` (la moneda de la compañía es
-  la base), por medio de `inverse_company_rate`.
+  la base), por medio de `inverse_company_rate`. En Odoo 20 una tasa rige desde el día siguiente a su
+  fecha (`_get_rates` busca `name < fecha`), así que la TRM vigente el día D se guarda con fecha D - 1
+  (`RATE_DATE_SHIFT`), como los proveedores de Enterprise.
 - **Fuentes** (`services/trm_providers.py`): el servicio web SOAP de la Superintendencia Financiera y el
   conjunto de datos abierto de datos.gov.co (Socrata, `32sa-8pi3`). Cada fuente devuelve la TRM vigente
   para una fecha; si la principal falla y la opción de respaldo está activa, se consulta la otra. Si las

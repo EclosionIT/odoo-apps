@@ -6,7 +6,7 @@ the fallback logic and the ORM run for real."""
 import json
 import re
 from collections import Counter
-from datetime import date
+from datetime import date, timedelta
 from unittest.mock import patch
 from urllib.parse import urlparse
 
@@ -122,6 +122,11 @@ class TrmCommon(TransactionCase):
             [("currency_id", "=", self.usd.id), ("company_id", "=", (company or self.company).id)],
             order="name",
         )
+
+    @staticmethod
+    def rate_date(day):
+        """Date of the rate record that holds the TRM valid on ``day`` (Odoo 20: the day before)."""
+        return day - timedelta(days=1)
 
     def usd_to_cop(self, amount, day, company=None):
         return self.usd._convert(amount, self.cop, company or self.company, day, round=False)

@@ -3,7 +3,7 @@
 import logging
 import math
 from dataclasses import dataclass
-from datetime import date
+from datetime import date, timedelta
 
 from odoo import api, fields, models
 
@@ -28,6 +28,10 @@ RATE_REL_TOLERANCE = 1e-9
 ERROR_MAX_LENGTH = 500
 # Context key set while this module writes rates: any other write is a manual change.
 CTX_TRM_WRITE = "trm_auto_write"
+# Odoo 20 applies a rate from the day after its date (res.currency._get_rates only uses rates
+# dated strictly before the conversion date). The TRM valid on day D is therefore stored on
+# D - 1, like the Enterprise rate providers do, so conversions on D use it.
+RATE_DATE_SHIFT = timedelta(days=1)
 
 
 @dataclass
@@ -155,7 +159,8 @@ class ResCompany(models.Model):
 
         Odoo stores ``rate`` as units of the currency per 1 unit of the company currency, so a
         TRM of 4,000 COP/USD is stored as ``inverse_company_rate`` = 4,000 (rate = 1/4,000),
-        exactly as a user would type it. Existing rates with the same value are left alone
+        exactly as a user would type it. The TRM valid on day D is stored on D - 1 (see
+        ``RATE_DATE_SHIFT``). Existing rates with the same value are left alone
         (idempotent); rates typed by hand are kept unless ``overwrite_manual`` (default: the
         company's ``trm_overwrite_manual``) is set.
         """
@@ -166,7 +171,7 @@ class ResCompany(models.Model):
         value_by_day = {}
         for quote in quotes:
             for day in quote.days(start, end):
-                value_by_day[day] = quote.value
+                value_by_day[day - RATE_DATE_SHIFT] = quote.value
         summary = TrmWriteSummary()
         if not value_by_day:
             return summary

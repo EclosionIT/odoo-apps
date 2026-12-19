@@ -1,0 +1,2 @@
+id,name,model_id,group_id/id,operation,domain
+access_trm_history_wizard_manager,trm.history.wizard manager,trm.history.wizard,account.group_account_manager,crud,

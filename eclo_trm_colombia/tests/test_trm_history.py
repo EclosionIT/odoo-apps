@@ -44,7 +44,7 @@ class TestTrmHistory(TrmCommon):
             date(2026, 12, 5): 3850.0,
             date(2026, 12, 6): 3850.0,
         }
-        self.assertEqual(rates.mapped("name"), list(expected))
+        self.assertEqual(rates.mapped("name"), [self.rate_date(day) for day in expected])
         for day, trm in expected.items():
             self.assertAlmostEqual(self.usd_to_cop(1, day), trm, places=6, msg=day)
         self.assertEqual(set(rates.mapped("trm_source")), {"datos_gov_co"})
@@ -56,7 +56,7 @@ class TestTrmHistory(TrmCommon):
             {
                 "currency_id": self.usd.id,
                 "company_id": self.company.id,
-                "name": date(2026, 12, 2),
+                "name": self.rate_date(date(2026, 12, 2)),
                 "inverse_company_rate": 3700.0,
             }
         )

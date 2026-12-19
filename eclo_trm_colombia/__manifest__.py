@@ -4,7 +4,7 @@
     "name": "Colombia TRM Auto Update",
     "summary": "Daily official USD/COP exchange rate (TRM) from Superfinanciera, "
     "with datos.gov.co backup and history load",
-    "version": "19.0.1.0.0",
+    "version": "20.0.1.0.0",
     "category": "Accounting",
     "author": "Eclosion IT",
     "maintainers": ["EclosionIT"],
@@ -14,7 +14,7 @@
     "depends": ["account"],
     "external_dependencies": {"python": ["requests"]},
     "data": [
-        "security/ir.model.access.csv",
+        "security/ir.access.csv",
         "data/ir_cron_data.xml",
         "wizard/trm_history_wizard_views.xml",
         "views/res_config_settings_views.xml",
