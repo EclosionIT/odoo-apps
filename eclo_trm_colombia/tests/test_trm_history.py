@@ -6,7 +6,7 @@ from odoo.addons.eclo_trm_colombia.services.trm_providers import colombia_today
 from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tests import new_test_user, tagged
 
-from .common import SUPERFINANCIERA_HOST, TrmCommon, datos_row
+from .common import DATOS_GOV_CO_HOST, SUPERFINANCIERA_HOST, TrmCommon, datos_row
 
 
 @tagged("post_install", "-at_install")
@@ -84,6 +84,28 @@ class TestTrmHistory(TrmCommon):
         with self.assertRaises(UserError):
             wizard.action_load()
         self.assertFalse(self.usd_rates(usd_company))
+
+    def test_history_refuses_a_company_the_user_cannot_access(self):
+        """An accounting administrator of company A cannot write the rates of company B, even
+        when another group (Access Rights) lets them read every company."""
+        self.services.datos_rows = self.history
+        other = self.env["res.company"].create({"name": "TRM Other Company", "currency_id": self.cop.id})
+        manager = new_test_user(
+            self.env,
+            login="trm_history_manager_a",
+            groups="account.group_account_manager,base.group_erp_manager",
+            company_id=self.company.id,
+            company_ids=[self.company.id],
+        )
+        env = self.env(user=manager, context=dict(self.env.context, allowed_company_ids=self.company.ids))
+        wizard = env["trm.history.wizard"].create(
+            {"company_id": other.id, "date_from": date(2026, 12, 1), "date_to": date(2026, 12, 3)}
+        )
+
+        with self.assertRaises(AccessError):
+            wizard.action_load()
+        self.assertFalse(self.usd_rates(other))
+        self.assertEqual(self.services.calls[DATOS_GOV_CO_HOST], 0)
 
     def test_history_is_reserved_to_accounting_administrators(self):
         billing = new_test_user(

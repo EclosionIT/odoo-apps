@@ -3,7 +3,7 @@
 import logging
 
 from odoo import api, fields, models
-from odoo.exceptions import UserError, ValidationError
+from odoo.exceptions import AccessError, UserError, ValidationError
 
 from ..models.res_config_settings import check_trm_manager, trm_notification
 from ..services.trm_providers import (
@@ -28,7 +28,7 @@ class TrmHistoryWizard(models.TransientModel):
         string="Company",
         required=True,
         default=lambda self: self.env.company.root_id,
-        domain=[("parent_id", "=", False)],
+        domain="[('parent_id', '=', False), ('id', 'in', allowed_company_ids)]",
         help="Company whose USD rates are loaded. Branches use the rates of their main company.",
     )
     date_from = fields.Date(
@@ -75,6 +75,11 @@ class TrmHistoryWizard(models.TransientModel):
         self.ensure_one()
         check_trm_manager(self.env)
         company = self.company_id
+        # The write below runs as superuser: only companies the user is working in are allowed.
+        if company not in self.env.companies:
+            raise AccessError(
+                self.env._("You can only load the TRM of a company you are allowed to work in.")
+            )
         if company.currency_id != self.env.ref("base.COP"):
             raise UserError(
                 self.env._(
