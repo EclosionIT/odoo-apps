@@ -53,7 +53,7 @@
                         </div>
                         <div class="text-danger mt8" invisible="not trm_last_error">
                             <i class="oi me-1" data-icon="warning" title="Error" />
-                            <field name="trm_last_error" class="oe_inline" />
+                            <field name="trm_last_error" class="d-inline" />
                         </div>
                         <div class="mt8">
                             <button
