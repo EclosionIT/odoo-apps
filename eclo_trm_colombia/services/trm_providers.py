@@ -180,7 +180,7 @@ class SuperfinancieraProvider(TrmProvider):
         # Hardened parser: no entity expansion, no DTD or network access (XXE-safe).
         parser = etree.XMLParser(resolve_entities=False, no_network=True, load_dtd=False)
         try:
-            root = etree.fromstring(content, parser=parser)  # nosec B320
+            root = etree.fromstring(content, parser=parser)
         except etree.XMLSyntaxError as error:
             raise TrmProviderError(f"{self.label}: the answer is not XML") from error
         result = root.find(f".//{{{self.namespace}}}queryTCRMResponse/return")
