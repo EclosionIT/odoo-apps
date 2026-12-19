@@ -1,0 +1,8 @@
+# zizmor (auditoría de workflows). El CI compartido de la organización se sigue por su tag mayor v1, que se
+# mueve con cada versión compatible (v1.x.y); las acciones de terceros sí van fijadas por SHA.
+rules:
+  unpinned-uses:
+    config:
+      policies:
+        "EclosionIT/*": ref-pin
+        "*": hash-pin

@@ -1,0 +1,33 @@
+name: Error
+description: Algo no funciona como debería en un módulo.
+title: "fix(<modulo>): "
+labels: ["bug"]
+body:
+  - type: input
+    id: modulo
+    attributes:
+      label: Módulo y versión
+      description: Nombre técnico y versión del __manifest__.py (p. ej. eclo_nomina 20.0.2.1.0).
+    validations:
+      required: true
+  - type: textarea
+    id: pasos
+    attributes:
+      label: Pasos para reproducirlo
+      description: Base o datos de prueba, menú y acciones. Sin datos personales de clientes.
+    validations:
+      required: true
+  - type: textarea
+    id: esperado
+    attributes:
+      label: Qué esperaba y qué pasó
+      description: Incluya el mensaje de error o el traceback del log de Odoo si lo hay.
+    validations:
+      required: true
+  - type: dropdown
+    id: dinero
+    attributes:
+      label: ¿Afecta valores liquidados o contables?
+      options: ["No", "Sí", "No sé"]
+    validations:
+      required: true

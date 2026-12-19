@@ -1,0 +1,48 @@
+# pre-commit de los repositorios de módulos Odoo de Eclosion IT.
+# Fuente: EclosionIT/.github/.github/configs/.pre-commit-config.yaml. Esta copia de la plantilla agrega
+# solo el hook local commit-msg (al final); el resto debe quedar igual a la fuente.
+# Local: make setup (instala pre-commit y los hooks pre-commit y commit-msg); make lint = pre-commit
+# run --all-files, lo mismo que el job Lint del CI.
+exclude: (^|/)static/(lib|description)/
+default_install_hook_types: [pre-commit, commit-msg]
+# Sin esto, los hooks sin `stages` correrían también sobre el mensaje del commit.
+default_stages: [pre-commit, pre-push, manual]
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: trailing-whitespace
+        exclude: \.csv$
+      - id: end-of-file-fixer
+        exclude: \.csv$
+      - id: check-xml
+      - id: check-yaml
+      - id: check-toml
+      - id: check-merge-conflict
+      - id: check-added-large-files
+        # --enforce-all: without it the hook only looks at staged new files, and in CI
+        # (pre-commit run --all-files, nothing staged) it would check nothing.
+        args: ["--maxkb=1024", "--enforce-all"]
+      - id: debug-statements
+  - repo: https://github.com/psf/black
+    rev: 26.10.1
+    hooks:
+      - id: black
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.5
+    hooks:
+      - id: ruff
+        args: ["--fix"]
+  - repo: https://github.com/OCA/pylint-odoo
+    rev: v10.0.12
+    hooks:
+      - id: pylint_odoo
+        args: ["--rcfile=.pylintrc"]
+  # Solo en el commit local (stage commit-msg); el CI no lo corre: allí se revisa el título del PR.
+  - repo: local
+    hooks:
+      - id: commit-msg-conventional
+        name: mensaje de commit en Conventional Commits
+        entry: python3 scripts/commit_msg.py
+        language: system
+        stages: [commit-msg]
