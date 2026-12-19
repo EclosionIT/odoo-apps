@@ -36,9 +36,22 @@ MAX_TRM = 20000.0
 PROVIDER_SUPERFINANCIERA = "superfinanciera"
 PROVIDER_DATOS_GOV_CO = "datos_gov_co"
 
+# What went wrong, so the user sees a short message and the technical detail stays in the log.
+ERROR_CONNECTION = "connection"  # no answer, timeout or HTTP error
+ERROR_NO_RATE = "no_rate"  # the source answered but has no TRM for the requested day
+ERROR_INVALID = "invalid"  # the answer could not be read
+
 
 class TrmProviderError(Exception):
-    """A provider could not return a valid TRM (network, HTTP status or payload)."""
+    """A provider could not return a valid TRM (network, HTTP status or payload).
+
+    The message carries the technical detail (for the log); ``kind`` says which of the
+    ``ERROR_*`` cases it is, so callers can show a short, translated text instead.
+    """
+
+    def __init__(self, message: str, kind: str = ERROR_INVALID):
+        super().__init__(message)
+        self.kind = kind
 
 
 def colombia_today() -> date:
@@ -116,7 +129,7 @@ class TrmProvider(ABC):
                 last_error = error
             except requests.RequestException as error:
                 # 4xx or an invalid request: retrying will not help.
-                raise TrmProviderError(f"{self.label}: {error}") from error
+                raise TrmProviderError(f"{self.label}: {error}", ERROR_CONNECTION) from error
             if attempt < MAX_ATTEMPTS:
                 _logger.info(
                     "TRM: %s did not answer (attempt %s/%s): %s",
@@ -126,7 +139,7 @@ class TrmProvider(ABC):
                     last_error,
                 )
                 time.sleep(RETRY_DELAY)
-        raise TrmProviderError(f"{self.label}: {last_error}") from last_error
+        raise TrmProviderError(f"{self.label}: {last_error}", ERROR_CONNECTION) from last_error
 
 
 class SuperfinancieraProvider(TrmProvider):
@@ -158,7 +171,8 @@ class SuperfinancieraProvider(TrmProvider):
         quote = self._parse(response.content)
         if not quote.covers(day):
             raise TrmProviderError(
-                f"{self.label} returned the TRM of {quote.date_from}..{quote.date_to}, not {day}"
+                f"{self.label} returned the TRM of {quote.date_from}..{quote.date_to}, not {day}",
+                ERROR_NO_RATE,
             )
         return quote
 
@@ -173,7 +187,9 @@ class SuperfinancieraProvider(TrmProvider):
         if result is None:
             raise TrmProviderError(f"{self.label}: the answer has no TRM")
         if (result.findtext("success") or "").strip().lower() != "true":
-            raise TrmProviderError(f"{self.label}: the service reported no TRM for that date")
+            raise TrmProviderError(
+                f"{self.label}: the service reported no TRM for that date", ERROR_NO_RATE
+            )
         return TrmQuote(
             value=_parse_trm_value(result.findtext("value")),
             date_from=_parse_date(result.findtext("validityFrom")),
@@ -196,7 +212,7 @@ class DatosGovCoProvider(TrmProvider):
         for quote in self.fetch_range(day, day):
             if quote.covers(day):
                 return quote
-        raise TrmProviderError(f"{self.label} has no TRM valid on {day}")
+        raise TrmProviderError(f"{self.label} has no TRM valid on {day}", ERROR_NO_RATE)
 
     def fetch_range(self, start: date, end: date) -> list[TrmQuote]:
         where = (

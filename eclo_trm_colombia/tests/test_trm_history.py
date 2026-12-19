@@ -2,6 +2,8 @@
 # License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0).
 from datetime import date, timedelta
 
+import requests
+
 from odoo.addons.eclo_trm_colombia.services.trm_providers import colombia_today
 from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tests import new_test_user, tagged
@@ -76,6 +78,15 @@ class TestTrmHistory(TrmCommon):
         with self.assertRaises(ValidationError):
             self._wizard(today - timedelta(days=5000), today)
 
+    def test_history_failure_shows_a_short_message(self):
+        self.services.datos_rows = requests.ConnectionError("Max retries exceeded with url")
+        with self.assertRaises(UserError) as caught:
+            self._wizard(date(2026, 12, 1), date(2026, 12, 3)).action_load()
+        self.assertEqual(
+            str(caught.exception),
+            "Could not download the TRM history: datos.gov.co: connection error",
+        )
+
     def test_history_refuses_non_cop_company(self):
         usd_company = self.env["res.company"].create(
             {"name": "TRM USD Company", "currency_id": self.usd.id}
@@ -89,7 +100,9 @@ class TestTrmHistory(TrmCommon):
         """An accounting administrator of company A cannot write the rates of company B, even
         when another group (Access Rights) lets them read every company."""
         self.services.datos_rows = self.history
-        other = self.env["res.company"].create({"name": "TRM Other Company", "currency_id": self.cop.id})
+        other = self.env["res.company"].create(
+            {"name": "TRM Other Company", "currency_id": self.cop.id}
+        )
         manager = new_test_user(
             self.env,
             login="trm_history_manager_a",
@@ -97,7 +110,9 @@ class TestTrmHistory(TrmCommon):
             company_id=self.company.id,
             company_ids=[self.company.id],
         )
-        env = self.env(user=manager, context=dict(self.env.context, allowed_company_ids=self.company.ids))
+        env = self.env(
+            user=manager, context=dict(self.env.context, allowed_company_ids=self.company.ids)
+        )
         wizard = env["trm.history.wizard"].create(
             {"company_id": other.id, "date_from": date(2026, 12, 1), "date_to": date(2026, 12, 3)}
         )
