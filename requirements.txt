@@ -1,0 +1,2 @@
+# Dependencias Python externas declaradas en los __manifest__.py (external_dependencies.python).
+# El CI las instala antes de las pruebas, como Odoo.sh.

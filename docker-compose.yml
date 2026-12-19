@@ -1,0 +1,46 @@
+# Entorno local de pruebas: Postgres + la imagen oficial odoo:<serie> (la misma del CI).
+# Úselo con el Makefile (make test, make up, make shell, make down): él pasa la serie y las rutas.
+# Variables (con valor por defecto en el Makefile): ODOO_SERIES, ODOO_PORT, POSTGRES_IMAGE,
+# ENTERPRISE_ADDONS (ruta local al checkout de Enterprise de la misma serie; opcional).
+services:
+  db:
+    image: ${POSTGRES_IMAGE:-postgres:16}
+    environment:
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: odoo
+      POSTGRES_DB: postgres
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U odoo -d postgres"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+
+  odoo:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      args:
+        ODOO_IMAGE: odoo:${ODOO_SERIES:?Use el Makefile (make test, make up) o defina ODOO_SERIES}
+    image: ${COMPOSE_PROJECT_NAME:-odoo-addons}-odoo:${ODOO_SERIES}
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      # El entrypoint de la imagen oficial arma --db_host/--db_user/--db_password con estas variables.
+      HOST: db
+      USER: odoo
+      PASSWORD: odoo
+    command: ["odoo", "--addons-path=${ADDONS_PATH:-/mnt/extra-addons}", "-d", "${DB:-dev}", "--dev=xml"]
+    ports:
+      # Solo `make up` publica el puerto; `make test` y `make shell` no (docker compose run).
+      - "${ODOO_PORT:-8069}:8069"
+    volumes:
+      - ./:/mnt/extra-addons:ro
+      - ${ENTERPRISE_ADDONS:-./docker/sin-enterprise}:/mnt/enterprise:ro
+      - odoo-data:/var/lib/odoo
+
+volumes:
+  db-data:
+  odoo-data:

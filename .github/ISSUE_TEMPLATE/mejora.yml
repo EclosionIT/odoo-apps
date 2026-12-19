@@ -1,0 +1,26 @@
+name: Mejora
+description: Una funcionalidad nueva o un cambio de comportamiento.
+title: "feat(<modulo>): "
+labels: ["enhancement"]
+body:
+  - type: input
+    id: modulo
+    attributes:
+      label: Módulo
+      description: Nombre técnico del módulo, o "nuevo" si hace falta uno.
+    validations:
+      required: true
+  - type: textarea
+    id: necesidad
+    attributes:
+      label: Necesidad
+      description: Qué problema resuelve y para quién. Si depende de un cliente, cómo se volvería configuración.
+    validations:
+      required: true
+  - type: textarea
+    id: aceptacion
+    attributes:
+      label: Criterios de aceptación
+      description: Cómo sabremos que está listo (casos y resultados esperados).
+    validations:
+      required: true
