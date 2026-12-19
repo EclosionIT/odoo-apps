@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Eclosion IT
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0). -->
+<odoo noupdate="1">
+    <!-- Superfinanciera publishes the TRM of the next business day in the afternoon; at
+         06:00 Colombia time (11:00 UTC) the rate of the day is always available. -->
+    <record id="ir_cron_trm_update" model="ir.cron">
+        <field name="name">Colombia TRM: update USD rate</field>
+        <field name="model_id" ref="base.model_res_company" />
+        <field name="state">code</field>
+        <field name="code">model._cron_trm_update()</field>
+        <field name="user_id" ref="base.user_root" />
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field
+            name="nextcall"
+            eval="(DateTime.now() + timedelta(days=1)).strftime('%Y-%m-%d 11:00:00')"
+        />
+        <field name="active" eval="True" />
+    </record>
+</odoo>
