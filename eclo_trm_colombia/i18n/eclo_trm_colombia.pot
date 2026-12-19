@@ -1,0 +1,448 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* eclo_trm_colombia
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20261215\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-19 18:07+0000\n"
+"PO-Revision-Date: 2026-12-19 18:07+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: eclo_trm_colombia
+#. odoo-python
+#: code:addons/eclo_trm_colombia/models/res_company.py:0
+msgid "%(provider)s: connection error"
+msgstr ""
+
+#. module: eclo_trm_colombia
+#. odoo-python
+#: code:addons/eclo_trm_colombia/models/res_company.py:0
+msgid "%(provider)s: no rate published for %(day)s"
+msgstr ""
+
+#. module: eclo_trm_colombia
+#. odoo-python
+#: code:addons/eclo_trm_colombia/models/res_company.py:0
+msgid "%(provider)s: unexpected answer"
+msgstr ""
+
+#. module: eclo_trm_colombia
+#: model_terms:ir.ui.view,arch_db:eclo_trm_colombia.res_config_settings_view_form
+msgid "<i class=\"fa fa-exclamation-triangle me-1\" title=\"Error\"/>"
+msgstr ""
+
+#. module: eclo_trm_colombia
+#: model_terms:ir.ui.view,arch_db:eclo_trm_colombia.res_config_settings_view_form
+msgid "<span> COP/USD</span>"
+msgstr ""
+
+#. module: eclo_trm_colombia
+#: model_terms:ir.ui.view,arch_db:eclo_trm_colombia.res_config_settings_view_form
+msgid "<span> · </span>"
+msgstr ""
+
+#. module: eclo_trm_colombia
+#: model_terms:ir.ui.view,arch_db:eclo_trm_colombia.res_config_settings_view_form
+msgid "Ask the other source if the main one fails"
+msgstr ""
+
+#. module: eclo_trm_colombia
+#: model:ir.model.fields,field_description:eclo_trm_colombia.field_res_company__trm_auto_update
+#: model:ir.model.fields,field_description:eclo_trm_colombia.field_res_config_settings__trm_auto_update
+msgid "Automatic TRM Update"
+msgstr ""
+
+#. module: eclo_trm_colombia
+#: model:ir.model.fields,help:eclo_trm_colombia.field_res_company__trm_overwrite_manual
+#: model:ir.model.fields,help:eclo_trm_colombia.field_res_config_settings__trm_overwrite_manual
+msgid ""
+"By default a USD rate typed by hand for a day is kept. Enable this to "
+"replace it with the official TRM."
+msgstr ""
+
+#. module: eclo_trm_colombia
+#: model_terms:ir.ui.view,arch_db:eclo_trm_colombia.trm_history_wizard_view_form
+msgid "Cancel"
+msgstr ""
+
+#. module: eclo_trm_colombia
+#: model:ir.actions.server,name:eclo_trm_colombia.ir_cron_trm_update_ir_actions_server
+msgid "Colombia TRM: update USD rate"
+msgstr ""
+
+#. module: eclo_trm_colombia
+#: model_terms:ir.ui.view,arch_db:eclo_trm_colombia.res_config_settings_view_form
+msgid "Colombian TRM"
+msgstr ""
+
+#. module: eclo_trm_colombia
+#: model:ir.model.fields,help:eclo_trm_colombia.field_res_company__trm_last_rate
+#: model:ir.model.fields,help:eclo_trm_colombia.field_res_config_settings__trm_last_rate
+msgid "Colombian pesos per US dollar received in the last successful update."
+msgstr ""
+
+#. module: eclo_trm_colombia
+#: model:ir.model,name:eclo_trm_colombia.model_res_company
+msgid "Companies"
+msgstr ""
+
+#. module: eclo_trm_colombia
+#: model:ir.model.fields,field_description:eclo_trm_colombia.field_trm_history_wizard__company_id
+msgid "Company"
+msgstr ""
+
+#. module: eclo_trm_colombia
+#: model:ir.model.fields,field_description:eclo_trm_colombia.field_res_config_settings__trm_is_cop_company
+msgid "Company in Colombian Pesos"
+msgstr ""
+
+#. module: eclo_trm_colombia
+#: model:ir.model.fields,help:eclo_trm_colombia.field_trm_history_wizard__company_id
+msgid ""
+"Company whose USD rates are loaded. Branches use the rates of their main "
+"company."
+msgstr ""
+
+#. module: eclo_trm_colombia
+#: model:ir.model,name:eclo_trm_colombia.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: eclo_trm_colombia
+#. odoo-python
+#: code:addons/eclo_trm_colombia/wizard/trm_history_wizard.py:0
+msgid "Could not download the TRM history: %(error)s"
+msgstr ""
+
+#. module: eclo_trm_colombia
+#: model:ir.model.fields,field_description:eclo_trm_colombia.field_trm_history_wizard__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: eclo_trm_colombia
+#: model:ir.model.fields,field_description:eclo_trm_colombia.field_trm_history_wizard__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: eclo_trm_colombia
+#: model:ir.model,name:eclo_trm_colombia.model_res_currency_rate
+msgid "Currency Rate"
+msgstr ""
+
+#. module: eclo_trm_colombia
+#: model:ir.model.fields,field_description:eclo_trm_colombia.field_res_company__display_name
+#: model:ir.model.fields,field_description:eclo_trm_colombia.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:eclo_trm_colombia.field_res_currency_rate__display_name
+#: model:ir.model.fields,field_description:eclo_trm_colombia.field_trm_history_wizard__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: eclo_trm_colombia
+#: model_terms:ir.ui.view,arch_db:eclo_trm_colombia.trm_history_wizard_view_form
+msgid ""
+"Downloads the official TRM of every day in the range from datos.gov.co\n"
+"                    and writes it as the USD rate. Weekends and holidays get the TRM in\n"
+"                    force on that day."
+msgstr ""
+
+#. module: eclo_trm_colombia
+#: model:ir.model.fields,help:eclo_trm_colombia.field_res_company__trm_auto_update
+#: model:ir.model.fields,help:eclo_trm_colombia.field_res_config_settings__trm_auto_update
+msgid ""
+"Every day, write the official Colombian TRM as the USD rate of this company."
+" Only applies to companies whose currency is the Colombian peso (COP)."
+msgstr ""
+
+#. module: eclo_trm_colombia
+#: model:ir.model.fields,help:eclo_trm_colombia.field_trm_history_wizard__date_from
+msgid "First day to load."
+msgstr ""
+
+#. module: eclo_trm_colombia
+#: model:ir.model.fields,field_description:eclo_trm_colombia.field_trm_history_wizard__date_from
+msgid "From"
+msgstr ""
+
+#. module: eclo_trm_colombia
+#: model:ir.model.fields,field_description:eclo_trm_colombia.field_res_company__id
+#: model:ir.model.fields,field_description:eclo_trm_colombia.field_res_config_settings__id
+#: model:ir.model.fields,field_description:eclo_trm_colombia.field_res_currency_rate__id
+#: model:ir.model.fields,field_description:eclo_trm_colombia.field_trm_history_wizard__id
+msgid "ID"
+msgstr ""
+
+#. module: eclo_trm_colombia
+#: model:ir.model.fields,help:eclo_trm_colombia.field_res_company__trm_use_fallback
+#: model:ir.model.fields,help:eclo_trm_colombia.field_res_config_settings__trm_use_fallback
+msgid ""
+"If the main source fails (timeout, HTTP error or unexpected answer), query "
+"the other source before giving up."
+msgstr ""
+
+#. module: eclo_trm_colombia
+#: model:ir.model.fields,field_description:eclo_trm_colombia.field_res_company__trm_last_rate
+#: model:ir.model.fields,field_description:eclo_trm_colombia.field_res_config_settings__trm_last_rate
+msgid "Last TRM"
+msgstr ""
+
+#. module: eclo_trm_colombia
+#: model:ir.model.fields,field_description:eclo_trm_colombia.field_res_company__trm_last_error
+#: model:ir.model.fields,field_description:eclo_trm_colombia.field_res_config_settings__trm_last_error
+msgid "Last TRM Error"
+msgstr ""
+
+#. module: eclo_trm_colombia
+#: model:ir.model.fields,field_description:eclo_trm_colombia.field_res_company__trm_last_provider
+#: model:ir.model.fields,field_description:eclo_trm_colombia.field_res_config_settings__trm_last_provider
+msgid "Last TRM Source"
+msgstr ""
+
+#. module: eclo_trm_colombia
+#: model:ir.model.fields,field_description:eclo_trm_colombia.field_res_company__trm_last_update
+#: model:ir.model.fields,field_description:eclo_trm_colombia.field_res_config_settings__trm_last_update
+msgid "Last TRM Update"
+msgstr ""
+
+#. module: eclo_trm_colombia
+#: model:ir.model.fields,field_description:eclo_trm_colombia.field_trm_history_wizard__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: eclo_trm_colombia
+#: model:ir.model.fields,field_description:eclo_trm_colombia.field_trm_history_wizard__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: eclo_trm_colombia
+#: model:ir.model.fields,help:eclo_trm_colombia.field_trm_history_wizard__date_to
+msgid "Last day to load. Cannot be later than today."
+msgstr ""
+
+#. module: eclo_trm_colombia
+#: model_terms:ir.ui.view,arch_db:eclo_trm_colombia.trm_history_wizard_view_form
+msgid "Load"
+msgstr ""
+
+#. module: eclo_trm_colombia
+#: model:ir.actions.act_window,name:eclo_trm_colombia.action_trm_history_wizard
+#: model:ir.model,name:eclo_trm_colombia.model_trm_history_wizard
+#: model:ir.ui.menu,name:eclo_trm_colombia.menu_trm_history_wizard
+#: model_terms:ir.ui.view,arch_db:eclo_trm_colombia.trm_history_wizard_view_form
+msgid "Load TRM History"
+msgstr ""
+
+#. module: eclo_trm_colombia
+#. odoo-python
+#: code:addons/eclo_trm_colombia/wizard/trm_history_wizard.py:0
+msgid "Load at most %(days)s days at a time."
+msgstr ""
+
+#. module: eclo_trm_colombia
+#: model_terms:ir.ui.view,arch_db:eclo_trm_colombia.res_config_settings_view_form
+msgid "Load history"
+msgstr ""
+
+#. module: eclo_trm_colombia
+#: model:ir.model.fields,field_description:eclo_trm_colombia.field_res_company__trm_primary_provider
+#: model:ir.model.fields,field_description:eclo_trm_colombia.field_res_config_settings__trm_primary_provider
+msgid "Main TRM Source"
+msgstr ""
+
+#. module: eclo_trm_colombia
+#. odoo-python
+#: code:addons/eclo_trm_colombia/models/res_config_settings.py:0
+msgid "No source answered. Nothing was written. Details: %(error)s"
+msgstr ""
+
+#. module: eclo_trm_colombia
+#. odoo-python
+#: code:addons/eclo_trm_colombia/models/res_config_settings.py:0
+msgid "Only accounting administrators can update the TRM."
+msgstr ""
+
+#. module: eclo_trm_colombia
+#: model:ir.model.fields,field_description:eclo_trm_colombia.field_res_company__trm_overwrite_manual
+#: model:ir.model.fields,field_description:eclo_trm_colombia.field_res_config_settings__trm_overwrite_manual
+#: model:ir.model.fields,field_description:eclo_trm_colombia.field_trm_history_wizard__overwrite_manual
+msgid "Overwrite Manual Rates"
+msgstr ""
+
+#. module: eclo_trm_colombia
+#. odoo-python
+#: code:addons/eclo_trm_colombia/wizard/trm_history_wizard.py:0
+msgid ""
+"Rates created: %(created)s, updated: %(updated)s, unchanged: %(unchanged)s, "
+"manual rates kept: %(kept)s."
+msgstr ""
+
+#. module: eclo_trm_colombia
+#. odoo-python
+#: code:addons/eclo_trm_colombia/wizard/trm_history_wizard.py:0
+msgid ""
+"Rates created: %(created)s, updated: %(updated)s, unchanged: %(unchanged)s, "
+"manual rates kept: %(kept)s. Days without a published TRM: %(missing)s."
+msgstr ""
+
+#. module: eclo_trm_colombia
+#: model:ir.model.fields,help:eclo_trm_colombia.field_trm_history_wizard__overwrite_manual
+msgid ""
+"Replace USD rates typed by hand with the official TRM. Rates loaded "
+"automatically are always refreshed."
+msgstr ""
+
+#. module: eclo_trm_colombia
+#: model_terms:ir.ui.view,arch_db:eclo_trm_colombia.res_config_settings_view_form
+msgid "Replace rates typed by hand"
+msgstr ""
+
+#. module: eclo_trm_colombia
+#: model:ir.model.fields,help:eclo_trm_colombia.field_res_company__trm_primary_provider
+#: model:ir.model.fields,help:eclo_trm_colombia.field_res_config_settings__trm_primary_provider
+msgid ""
+"Service queried first to get the TRM. Superfinanciera: official web service "
+"of the Superintendencia Financiera de Colombia, which certifies the TRM. "
+"datos.gov.co: Colombian open data portal, which republishes the same series."
+msgstr ""
+
+#. module: eclo_trm_colombia
+#: model:ir.model.fields,help:eclo_trm_colombia.field_res_currency_rate__trm_source
+msgid ""
+"Service that provided this rate. Empty when the rate was typed or imported "
+"by hand: such rates are never replaced by the automatic update unless "
+"'Overwrite Manual Rates' is enabled."
+msgstr ""
+
+#. module: eclo_trm_colombia
+#: model_terms:ir.ui.view,arch_db:eclo_trm_colombia.res_config_settings_view_form
+msgid "Source"
+msgstr ""
+
+#. module: eclo_trm_colombia
+#: model:ir.model.fields,help:eclo_trm_colombia.field_res_company__trm_last_provider
+#: model:ir.model.fields,help:eclo_trm_colombia.field_res_config_settings__trm_last_provider
+msgid "Source that answered the last successful update."
+msgstr ""
+
+#. module: eclo_trm_colombia
+#: model:ir.model.fields.selection,name:eclo_trm_colombia.selection__res_company__trm_last_provider__superfinanciera
+#: model:ir.model.fields.selection,name:eclo_trm_colombia.selection__res_company__trm_primary_provider__superfinanciera
+#: model:ir.model.fields.selection,name:eclo_trm_colombia.selection__res_currency_rate__trm_source__superfinanciera
+msgid "Superfinanciera"
+msgstr ""
+
+#. module: eclo_trm_colombia
+#. odoo-python
+#: code:addons/eclo_trm_colombia/models/res_config_settings.py:0
+msgid ""
+"TRM %(value)s COP/USD valid from %(date_from)s to %(date_to)s. Rates "
+"created: %(created)s, updated: %(updated)s, unchanged: %(unchanged)s, manual"
+" rates kept: %(kept)s."
+msgstr ""
+
+#. module: eclo_trm_colombia
+#: model:ir.model.fields,field_description:eclo_trm_colombia.field_res_currency_rate__trm_source
+msgid "TRM Source"
+msgstr ""
+
+#. module: eclo_trm_colombia
+#. odoo-python
+#: code:addons/eclo_trm_colombia/wizard/trm_history_wizard.py:0
+msgid "TRM history loaded"
+msgstr ""
+
+#. module: eclo_trm_colombia
+#. odoo-python
+#: code:addons/eclo_trm_colombia/models/res_config_settings.py:0
+msgid "TRM not updated"
+msgstr ""
+
+#. module: eclo_trm_colombia
+#. odoo-python
+#: code:addons/eclo_trm_colombia/models/res_config_settings.py:0
+msgid "TRM updated"
+msgstr ""
+
+#. module: eclo_trm_colombia
+#. odoo-python
+#: code:addons/eclo_trm_colombia/wizard/trm_history_wizard.py:0
+msgid ""
+"The TRM is only loaded for companies whose currency is the Colombian peso."
+msgstr ""
+
+#. module: eclo_trm_colombia
+#. odoo-python
+#: code:addons/eclo_trm_colombia/models/res_config_settings.py:0
+msgid ""
+"The TRM is only updated for companies whose currency is the Colombian peso."
+msgstr ""
+
+#. module: eclo_trm_colombia
+#: model:ir.model.fields,help:eclo_trm_colombia.field_res_config_settings__trm_is_cop_company
+msgid ""
+"The TRM is only written for companies whose currency is the Colombian peso."
+msgstr ""
+
+#. module: eclo_trm_colombia
+#. odoo-python
+#: code:addons/eclo_trm_colombia/wizard/trm_history_wizard.py:0
+msgid "The TRM of a future day is not published yet."
+msgstr ""
+
+#. module: eclo_trm_colombia
+#. odoo-python
+#: code:addons/eclo_trm_colombia/wizard/trm_history_wizard.py:0
+msgid "The start date must be before the end date."
+msgstr ""
+
+#. module: eclo_trm_colombia
+#: model:ir.model.fields,field_description:eclo_trm_colombia.field_trm_history_wizard__date_to
+msgid "To"
+msgstr ""
+
+#. module: eclo_trm_colombia
+#: model_terms:ir.ui.view,arch_db:eclo_trm_colombia.res_config_settings_view_form
+msgid "Update now"
+msgstr ""
+
+#. module: eclo_trm_colombia
+#: model:ir.model.fields,field_description:eclo_trm_colombia.field_res_company__trm_use_fallback
+#: model:ir.model.fields,field_description:eclo_trm_colombia.field_res_config_settings__trm_use_fallback
+msgid "Use Backup Source"
+msgstr ""
+
+#. module: eclo_trm_colombia
+#: model:ir.model.fields,help:eclo_trm_colombia.field_res_company__trm_last_update
+#: model:ir.model.fields,help:eclo_trm_colombia.field_res_config_settings__trm_last_update
+msgid "When the TRM was last fetched successfully."
+msgstr ""
+
+#. module: eclo_trm_colombia
+#: model:ir.model.fields,help:eclo_trm_colombia.field_res_company__trm_last_error
+#: model:ir.model.fields,help:eclo_trm_colombia.field_res_config_settings__trm_last_error
+msgid "Why the last update failed. Cleared on the next successful update."
+msgstr ""
+
+#. module: eclo_trm_colombia
+#: model_terms:ir.ui.view,arch_db:eclo_trm_colombia.res_config_settings_view_form
+msgid "Write the official USD/COP rate (TRM) every day"
+msgstr ""
+
+#. module: eclo_trm_colombia
+#. odoo-python
+#: code:addons/eclo_trm_colombia/wizard/trm_history_wizard.py:0
+msgid "You can only load the TRM of a company you are allowed to work in."
+msgstr ""
+
+#. module: eclo_trm_colombia
+#: model:ir.model.fields.selection,name:eclo_trm_colombia.selection__res_company__trm_last_provider__datos_gov_co
+#: model:ir.model.fields.selection,name:eclo_trm_colombia.selection__res_company__trm_primary_provider__datos_gov_co
+#: model:ir.model.fields.selection,name:eclo_trm_colombia.selection__res_currency_rate__trm_source__datos_gov_co
+msgid "datos.gov.co"
+msgstr ""

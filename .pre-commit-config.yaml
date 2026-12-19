@@ -1,8 +1,5 @@
-# pre-commit de los repositorios de módulos Odoo de Eclosion IT.
-# Fuente: EclosionIT/.github/.github/configs/.pre-commit-config.yaml. Esta copia de la plantilla agrega
-# solo el hook local commit-msg (al final); el resto debe quedar igual a la fuente.
-# Local: make setup (instala pre-commit y los hooks pre-commit y commit-msg); make lint = pre-commit
-# run --all-files, lo mismo que el job Lint del CI.
+# pre-commit hooks: the same ones the CI Lint job runs, plus a local commit-msg hook (Conventional
+# Commits). Local: `make setup` installs them; `make lint` runs pre-commit on every file.
 exclude: (^|/)static/(lib|description)/
 default_install_hook_types: [pre-commit, commit-msg]
 # Sin esto, los hooks sin `stages` correrían también sobre el mensaje del commit.
