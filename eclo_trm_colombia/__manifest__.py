@@ -4,11 +4,11 @@
     "name": "Colombia TRM Auto Update",
     "summary": "Daily official USD/COP exchange rate (TRM) from Superfinanciera, "
     "with datos.gov.co backup and history load",
-    "version": "20.0.1.0.0",
+    "version": "20.0.1.0.1",
     "category": "Accounting",
     "author": "Eclosion IT",
     "maintainers": ["EclosionIT"],
-    "website": "https://eclosionit.com",
+    "website": "https://www.eclosionit.com/en/odoo/apps/trm-colombia",
     "support": "info@eclosionit.com",
     "license": "LGPL-3",
     "depends": ["account"],
