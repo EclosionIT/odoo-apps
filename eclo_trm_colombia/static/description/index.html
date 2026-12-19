@@ -195,6 +195,12 @@
                 The TRM published on the last business day is valid until the next one. The module writes
                 that value for each of those days.
             </p>
+            <h6 class="fw-bold">Why is each rate dated the day before?</h6>
+            <p>
+                In Odoo 20 a rate applies from the day after its date. So that invoices of a given day use
+                the TRM valid on that day, the module stores it on the previous date: the rate dated
+                December 18 is the TRM of December 19. Odoo's own rate providers do the same.
+            </p>
             <h6 class="fw-bold">I corrected a rate by hand. Will the module undo it?</h6>
             <p>
                 No. Editing a rate clears its source, and rates without a source are kept unless

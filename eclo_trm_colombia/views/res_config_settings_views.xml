@@ -52,7 +52,7 @@
                             </div>
                         </div>
                         <div class="text-danger mt8" invisible="not trm_last_error">
-                            <i class="fa fa-exclamation-triangle me-1" title="Error" />
+                            <i class="oi me-1" data-icon="warning" title="Error" />
                             <field name="trm_last_error" class="oe_inline" />
                         </div>
                         <div class="mt8">
@@ -61,7 +61,7 @@
                                 type="object"
                                 string="Update now"
                                 class="btn-link"
-                                icon="fa-refresh"
+                                icon="refresh"
                                 groups="account.group_account_manager"
                             />
                             <button
@@ -69,7 +69,7 @@
                                 type="action"
                                 string="Load history"
                                 class="btn-link"
-                                icon="fa-history"
+                                icon="history"
                                 groups="account.group_account_manager"
                             />
                         </div>
