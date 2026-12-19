@@ -417,6 +417,12 @@ msgid "Write the official USD/COP rate (TRM) every day"
 msgstr ""
 
 #. module: eclo_trm_colombia
+#. odoo-python
+#: code:addons/eclo_trm_colombia/wizard/trm_history_wizard.py:0
+msgid "You can only load the TRM of a company you are allowed to work in."
+msgstr ""
+
+#. module: eclo_trm_colombia
 #: model:ir.model.fields.selection,name:eclo_trm_colombia.selection__res_company__trm_last_provider__datos_gov_co
 #: model:ir.model.fields.selection,name:eclo_trm_colombia.selection__res_company__trm_primary_provider__datos_gov_co
 #: model:ir.model.fields.selection,name:eclo_trm_colombia.selection__res_currency_rate__trm_source__datos_gov_co
