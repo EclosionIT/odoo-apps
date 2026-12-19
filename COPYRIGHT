@@ -1,10 +1,14 @@
-Copyright (c) 2021-2026 Eclosion IT - https://www.eclosionit.com
-Todos los derechos reservados.
+Copyright (C) 2026 Eclosion IT (https://eclosionit.com)
 
-Este software se distribuye bajo la Odoo Proprietary License v1.0 (archivo LICENSE).
+The modules in this repository are free software: you can redistribute them
+and/or modify them under the terms of the GNU Lesser General Public License
+as published by the Free Software Foundation, version 3 of the License
+(LGPL-3). See the LICENSE file for the full text.
 
-El "acuerdo escrito" al que se refiere la licencia es el contrato de licenciamiento
-firmado entre Eclosion IT y cada cliente. Dicho contrato autoriza al cliente a usar y
-modificar el software en sus propias bases de datos. Se prohíbe publicar, distribuir,
-sublicenciar o vender copias del software o de versiones modificadas sin autorización
-escrita de Eclosion IT.
+They are distributed in the hope that they will be useful, but WITHOUT ANY
+WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR
+A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
+details.
+
+Odoo is a trademark of Odoo S.A. This repository is not affiliated with or
+endorsed by Odoo S.A.
