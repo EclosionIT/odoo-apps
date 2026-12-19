@@ -40,6 +40,9 @@ Configuration
    (11:00 UTC). Change its time in *Settings > Technical > Scheduled Actions* if needed.
 
 Only users in the *Accounting / Administrator* group can change these settings or run the update.
+Odoo reserves the settings page itself to users with *Administration / Settings* rights: an
+accounting administrator without them loads past rates from *Invoicing / Accounting >
+Configuration > Accounting > Load TRM History*, and the daily update runs on its own.
 
 Usage
 =====
@@ -81,5 +84,5 @@ Authors
 Maintainers
 -----------
 
-This module is maintained by `Eclosion IT <https://eclosionit.com>`_, an Odoo partner in Colombia.
-For Colombian localization projects write to `info@eclosionit.com <mailto:info@eclosionit.com>`_.
+This module is maintained by `Eclosion IT <https://eclosionit.com>`_.
+For questions, bug reports and ideas write to `info@eclosionit.com <mailto:info@eclosionit.com>`_.
