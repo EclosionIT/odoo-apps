@@ -84,5 +84,6 @@ Authors
 Maintainers
 -----------
 
-This module is maintained by `Eclosion IT <https://eclosionit.com>`_.
+This module is maintained by `Eclosion IT <https://eclosionit.com>`_. Product page:
+https://www.eclosionit.com/en/odoo/apps/trm-colombia
 For questions, bug reports and ideas write to `info@eclosionit.com <mailto:info@eclosionit.com>`_.

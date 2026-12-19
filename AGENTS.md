@@ -100,7 +100,7 @@ prueba todos los módulos de la raíz. Si levantó la base solo para la prueba, 
 
 ## Reglas obligatorias
 
-- **Autor y licencia:** los módulos van con `"author": "Eclosion IT"`, `"website": "https://eclosionit.com"`
+- **Autor y licencia:** los módulos van con `"author": "Eclosion IT"`, `"website"` con la página del módulo en eclosionit.com (o `"https://eclosionit.com"` si aún no tiene)
   y `"license": "LGPL-3"` (archivos `LICENSE` y `COPYRIGHT` en la raíz; pylint-odoo lo comprueba). Nada
   de código ni de módulos con licencia propietaria (OPL-1) de otros repositorios de Eclosion IT.
 - **Tienda de Odoo:** cada módulo lleva `static/description/index.html` (en inglés, solo Bootstrap, sin
