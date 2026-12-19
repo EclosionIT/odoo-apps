@@ -4,6 +4,12 @@ All notable changes to this module are documented in this file. The format is ba
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow
 `<Odoo series>.MAJOR.MINOR.PATCH`.
 
+## [20.0.1.0.1] - 2026-12-19
+
+### Changed
+
+- The manifest website points to the module page on eclosionit.com.
+
 ## [20.0.1.0.0] - 2026-12-19
 
 Same features as 19.0.1.0.0, for Odoo 20 (access rights in `security/ir.access.csv`). Odoo 20
